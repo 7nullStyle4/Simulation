@@ -6,18 +6,19 @@ import entities.*;
 import java.util.*;
 
 public class SpawnEntitiesAction implements Action {
-    protected final EntityFactory entityFactory = new EntityFactory();
-    protected final Map<Class<? extends Entity>, Integer> entitiesToSpawn = new HashMap<>(Map.of(
-            Herbivore.class, 5,
-            Predator.class, 4,
-            Grass.class, 5,
-            Tree.class, 3,
-            Rock.class, 3
-    ));
+    private final EntitySpawner entitySpawner = new EntitySpawner();
 
     @Override
     public void execute(SimulationMap simulationMap) {
-        entityFactory.create(simulationMap, entitiesToSpawn);
+        Map<Class<? extends Entity>, Integer> entitiesToSpawn = new HashMap<>(Map.of(
+                Herbivore.class, 8,
+                Predator.class, 5,
+                Grass.class, 15,
+                Tree.class, 10,
+                Rock.class, 10
+        ));
+
+        entitySpawner.spawn(simulationMap, entitiesToSpawn);
     }
 }
 

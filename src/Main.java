@@ -3,7 +3,7 @@ import elements.SimulationMap;
 
 public class Main {
     public static void main(String[] args) {
-        SimulationMap simulationMap = new SimulationMap(15, 15);
+        SimulationMap simulationMap = new SimulationMap(20, 20);
         Simulation simulation = new Simulation(simulationMap);
 
         simulation.startSimulation();

@@ -17,6 +17,7 @@ public class Predator extends Creature {
 
     public void makeMove(SimulationMap simulationMap) {
         List<Coordinates> path = BfsPathFinder.find(simulationMap, coordinates, TARGET);
+
         if (path.isEmpty()) {
             return;
         }
@@ -42,8 +43,7 @@ public class Predator extends Creature {
 
     public void moveIfFinishedHerbivore(SimulationMap simulationMap, Coordinates oldCoordinates, Coordinates newCoordinates) {
         if (simulationMap.isCellEmpty(newCoordinates)) {
-            simulationMap.removeEntity(oldCoordinates);
-            simulationMap.addEntity(newCoordinates, this);
+            simulationMap.moveEntity(oldCoordinates, newCoordinates);
             setHp(getHp() - 1);
         }
     }

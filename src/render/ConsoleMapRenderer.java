@@ -25,8 +25,8 @@ public class ConsoleMapRenderer implements MapRenderer {
                     System.out.print(EMPTY_CELL + " ");
                 }  else {
                     Entity entity = simulationMap.getEntity(coordinates);
-                    String sprite = getIcon(entity);
-                    System.out.print(sprite + " ");
+                    String icon = getIcon(entity);
+                    System.out.print(icon + " ");
                 }
             }
             System.out.println();

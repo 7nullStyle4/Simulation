@@ -11,5 +11,5 @@ public interface MenuRenderer {
 
     void printInvalidInput();
 
-    void printInvalidStartMenuInput();
+    void printInvalidMainMenuInput();
 }

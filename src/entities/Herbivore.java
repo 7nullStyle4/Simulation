@@ -15,6 +15,7 @@ public class Herbivore extends Creature {
 
     public void makeMove(SimulationMap simulationMap) {
         List<Coordinates> path = BfsPathFinder.find(simulationMap, coordinates, TARGET);
+
         if (path.isEmpty()) {
             return;
         }
@@ -22,8 +23,7 @@ public class Herbivore extends Creature {
         Coordinates newCoordinates = path.get(1);
         eatIfGrass(simulationMap, newCoordinates);
 
-        simulationMap.removeEntity(coordinates);
-        simulationMap.addEntity(newCoordinates, this);
+        simulationMap.moveEntity(coordinates, newCoordinates);
         setHp(getHp() - 1);
     }
 

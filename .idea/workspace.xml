@@ -2,12 +2,26 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="98cf932f-bc93-4eae-8e84-8ee7f7d19a5d" name="Changes" comment="Totally from 0: added basic movement mechanics and rendering">
-      <change afterPath="$PROJECT_DIR$/src/actions/EntityObjectSupplier.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/actions/ReplenishEntitiesAction.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/render/ConsoleMovesCounterRenderer.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/render/MovesCounterRenderer.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/actions/ReplenishEntityAction.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/actions/ReplenishEntityAction.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ControlledMain.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ControlledMain.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Main.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/actions/EntityFactory.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/actions/EntitySpawner.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/actions/EntityObjectSupplier.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/actions/ReplenishEntityAction.java" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/src/actions/SpawnEntitiesAction.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/actions/SpawnEntitiesAction.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/elements/MoveCounter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/elements/MoveCounter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/elements/Simulation.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/elements/Simulation.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/elements/SimulationController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/elements/SimulationController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/elements/SimulationMap.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/elements/SimulationMap.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/utils/EntityFactory.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/actions/EntityFactory.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/entities/Herbivore.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/entities/Herbivore.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/entities/Predator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/entities/Predator.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/render/ConsoleMapRenderer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/render/ConsoleMapRenderer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/render/ConsoleMenuRenderer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/render/ConsoleMenuRenderer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/render/MenuRenderer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/render/MenuRenderer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/settings/Settings.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/settings/Settings.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -148,15 +162,6 @@
           <line>5</line>
           <properties field="simulationMap" class="actions.TurnActionsMain" />
           <option name="timeStamp" value="1" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" log-message="true" suspend="NONE" type="java-method">
-          <url>file://$PROJECT_DIR$/src/elements/Simulation.java</url>
-          <line>16</line>
-          <properties class="elements.Simulation" method="&lt;init&gt;">
-            <option name="EMULATED" value="true" />
-            <option name="WATCH_EXIT" value="false" />
-          </properties>
-          <option name="timeStamp" value="2" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

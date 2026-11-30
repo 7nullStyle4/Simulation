@@ -3,8 +3,11 @@ package elements;
 public class MoveCounter {
     private int count = 0;
 
-    public void printCount() {
+    public void increaseCount() {
         count++;
-        System.out.printf("Moves: %d\n",count);
+    }
+
+    public int getCount() {
+        return count;
     }
 }

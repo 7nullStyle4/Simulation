@@ -22,25 +22,26 @@ public class SimulationMap {
     }
 
     public Entity getEntity(Coordinates coordinates) {
-        validateCoordinates(coordinates);
+        validate(coordinates);
         return simulationMap.get(coordinates);
     }
 
-    public void addEntity(Coordinates coordinates, Entity entity) {
-        validateCoordinates(coordinates);
+    public void putEntity(Coordinates coordinates, Entity entity) {
+        validate(coordinates);
         entity.setCoordinates(coordinates);
         simulationMap.put(coordinates, entity);
     }
 
     public void removeEntity(Coordinates coordinates) {
-        validateCoordinates(coordinates);
+        validate(coordinates);
         simulationMap.remove(coordinates);
     }
 
-    public void validateCoordinates(Coordinates coordinates) {
-        if(coordinates.x() < 1 || coordinates.x() > width || coordinates.y() < 1 || coordinates.y() > height) {
-            throw new RuntimeException("Invalid coordinates: %d %d".formatted(coordinates.x(), coordinates.y()));
-        };
+    public void moveEntity(Coordinates from, Coordinates to) {
+        validate(to);
+        Entity entity = getEntity(from);
+        removeEntity(from);
+        putEntity(to, entity);
     }
 
     public List<Coordinates> getEmptyCells() {
@@ -59,8 +60,14 @@ public class SimulationMap {
     }
 
     public boolean isCellEmpty(Coordinates coordinates) {
-        validateCoordinates(coordinates);
+        validate(coordinates);
         return !simulationMap.containsKey(coordinates);
+    }
+
+    private void validate(Coordinates coordinates) {
+        if(coordinates.x() < 1 || coordinates.x() > width || coordinates.y() < 1 || coordinates.y() > height) {
+            throw new RuntimeException("Invalid coordinates: %d %d".formatted(coordinates.x(), coordinates.y()));
+        };
     }
 
     public int getWidth() {

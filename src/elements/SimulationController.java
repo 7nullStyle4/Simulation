@@ -46,9 +46,9 @@ public class SimulationController extends Thread {
             simulation.startSimulation();
         } else if (option.equals(EXIT_OPTION)) {
             consoleMenuRenderer.printExitMenu();
-            simulation.stopSimulation();
+            simulation.exitSimulation();
         } else {
-            consoleMenuRenderer.printInvalidStartMenuInput();
+            consoleMenuRenderer.printInvalidMainMenuInput();
             return true;
         }
 
@@ -67,7 +67,7 @@ public class SimulationController extends Thread {
             simulation.pauseSimulation();
         } else if (option.equals(EXIT_OPTION)) {
             consoleMenuRenderer.printExitMenu();
-            simulation.stopSimulation();
+            simulation.exitSimulation();
             return false;
         } else {
             consoleMenuRenderer.printInvalidInput();

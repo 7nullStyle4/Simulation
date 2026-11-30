@@ -2,35 +2,33 @@ package elements;
 
 import actions.*;
 import render.ConsoleMapRenderer;
+import render.ConsoleMovesCounterRenderer;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class Simulation {
     private final SimulationMap simulationMap;
-    private final ConsoleMapRenderer consoleMapRenderer;
-    private final MoveCounter moveCounter;
+    private final MoveCounter moveCounter = new MoveCounter();
+    private final ConsoleMovesCounterRenderer consoleMovesCounterRenderer = new ConsoleMovesCounterRenderer();
+    private final ConsoleMapRenderer consoleMapRenderer = new ConsoleMapRenderer();
     private final List<Action> initActions = new ArrayList<>();
     private final List<Action> turnActions = new ArrayList<>();
-    private volatile boolean isRunning;
+    private volatile boolean isRunning = false;
 
     public Simulation(SimulationMap simulationMap) {
         this.simulationMap = simulationMap;
-        this.consoleMapRenderer = new ConsoleMapRenderer();
-        this.moveCounter = new MoveCounter();
         createActions();
         executeActions(initActions);
     }
 
     public void startSimulation() {
-        sleepBetweenCommands();
         if (isRunning) {
             return;
         }
 
         isRunning = true;
         new Thread(() -> {
-            sleep();
             while (isRunning) {
                 nextTurn();
                 sleep();
@@ -42,7 +40,6 @@ public class Simulation {
     }
 
     public void pauseSimulation() {
-        sleepBetweenCommands();
         if (!isRunning) {
             return;
         }
@@ -50,8 +47,7 @@ public class Simulation {
         isRunning = false;
     }
 
-    public void stopSimulation() {
-        sleepBetweenCommands();
+    public void exitSimulation() {
         isRunning = false;
     }
 
@@ -62,7 +58,8 @@ public class Simulation {
     private void nextTurn() {
         consoleMapRenderer.render(simulationMap);
         executeActions(turnActions);
-        moveCounter.printCount();
+        moveCounter.increaseCount();
+        consoleMovesCounterRenderer.printCount(moveCounter);
     }
 
     private void executeActions(List<Action> actions) {
@@ -79,19 +76,11 @@ public class Simulation {
         }
     }
 
-    private void sleepBetweenCommands() {
-        try {
-            Thread.sleep(50);
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
     private void createActions() {
         initActions.add(new SpawnEntitiesAction());
 
         turnActions.add(new MoveCreaturesAction());
         turnActions.add(new RemoveDeadCreatureAction());
-        turnActions.add(new ReplenishEntityAction());
+        turnActions.add(new ReplenishEntitiesAction());
     }
 }
