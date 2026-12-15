@@ -17,13 +17,25 @@ public class SimulationMap {
         this.width = width;
     }
 
+    public Entity getEntity(Coordinates coordinates) {
+        validate(coordinates);
+        return simulationMap.get(coordinates);
+    }
+
     public Map<Coordinates, Entity> getEntities() {
         return new HashMap<>(simulationMap);
     }
 
-    public Entity getEntity(Coordinates coordinates) {
-        validate(coordinates);
-        return simulationMap.get(coordinates);
+    public Map<Coordinates, Entity> getEntitiesByType(Class<? extends Entity> entityType) {
+        Map<Coordinates, Entity> specifiedEntities = new HashMap<>();
+
+        for (Map.Entry<Coordinates, Entity> entry: simulationMap.entrySet()) {
+            if (entityType.isInstance(entry.getValue())) {
+                specifiedEntities.put(entry.getKey(), entry.getValue());
+            }
+        }
+
+        return specifiedEntities;
     }
 
     public void putEntity(Coordinates coordinates, Entity entity) {

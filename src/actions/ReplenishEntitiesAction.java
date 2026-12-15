@@ -25,7 +25,7 @@ public class ReplenishEntitiesAction implements Action {
             Class<? extends Entity> entityToSpawn = entry.getKey();
             int countToSpawn = entry.getValue();
 
-            long currentCount = simulationMap.getEntities().values().stream().filter(entityToSpawn::isInstance).count();
+            long currentCount = simulationMap.getEntitiesByType(entityToSpawn).size();
             if (currentCount >= countToSpawn) {
                 iterator.remove();
             }

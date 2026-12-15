@@ -12,12 +12,16 @@ import java.util.Map;
 public class EntitySpawner {
 
     public void spawn(SimulationMap simulationMap, Map<Class<? extends Entity>, Integer> entitiesToSpawn) {
+        if (entitiesToSpawn.isEmpty()) {
+            return;
+        }
+
         for (Map.Entry<Class<? extends Entity>, Integer> entry : entitiesToSpawn.entrySet()) {
             Class<? extends Entity> entityType = entry.getKey();
             int countToSpawn = entry.getValue();
 
             if (countToSpawn < 0) {
-                throw new IllegalArgumentException("Count to spawn must be positive, current count: %d".formatted(countToSpawn));
+                throw new RuntimeException("Count to spawn must be positive, current count: %d".formatted(countToSpawn));
             }
 
             List<Coordinates> emptyCells = simulationMap.getEmptyCells();
@@ -26,21 +30,10 @@ public class EntitySpawner {
             int count = 0;
             while (count < countToSpawn) {
                 Coordinates coordinates = emptyCells.get(count);
-                Entity entity = create(entityType, coordinates);
+                Entity entity = EntityFactory.create(entityType, coordinates);
                 simulationMap.putEntity(coordinates, entity);
                 count++;
             }
         }
-    }
-
-    private static Entity create(Class<? extends Entity> entityType, Coordinates coordinates) {
-        return switch (entityType.getSimpleName()) {
-            case "Herbivore" -> new Herbivore(Settings.HERBIVORE_HEALTH, Settings.HERBIVORE_SPEED, coordinates);
-            case "Predator" -> new Predator(Settings.PREDATOR_HEALTH, Settings.PREDATOR_SPEED, Settings.PREDATOR_ATTACK, coordinates);
-            case "Grass" -> new Grass(coordinates);
-            case "Rock" -> new Rock(coordinates);
-            case "Tree" -> new Tree(coordinates);
-            default -> throw new IllegalArgumentException("Unsupported entity type: " + entityType);
-        };
     }
 }
